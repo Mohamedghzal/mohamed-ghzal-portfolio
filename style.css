@@ -480,3 +480,24 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   MOTION GRAPHICS & AI ADS
+   ========================================================= */
+.case-arabic{margin-top:10px;font-size:.92rem;line-height:1.9;color:var(--muted)}
+.motion-gallery{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+.motion-media{display:block;position:relative;background:#050b13;line-height:0}
+.motion-media video{display:block;width:100%;max-width:100%;height:auto;background:#050b13}
+.motion-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;background:#06101ad9;border-color:#49e0c1cc;box-shadow:0 8px 26px #0007;cursor:pointer}
+.motion-play:hover{background:#0b1c2be6;border-color:#49e0c1}
+.motion-play[hidden]{display:none}
+.motion-caption{display:block;padding:16px 18px 18px;border-top:1px solid var(--line);text-align:left}
+.motion-caption strong{display:block;font:600 .95rem/1.45 'Space Grotesk',sans-serif;color:#eaf4fc}
+.motion-caption span{display:block;margin-top:5px;color:var(--muted);font-size:.78rem;line-height:1.6}
+
+@media (max-width: 650px) {
+  .motion-gallery {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
