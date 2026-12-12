@@ -501,3 +501,30 @@
     max-width: 420px;
   }
 }
+
+
+/* =========================================================
+   YOUTUBE THUMBNAILS
+   ========================================================= */
+.yt-grid{gap:16px}
+.yt-tile{display:block;position:relative;padding:0;margin:0;cursor:zoom-in;text-align:left;color:inherit;font:inherit;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.yt-tile:hover{border-color:var(--teal);transform:translateY(-3px);box-shadow:0 14px 34px #0006}
+.yt-tile:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-color:var(--teal)}
+.yt-tile img{aspect-ratio:16/9;object-fit:cover;background:#050b13}
+.yt-caption{display:flex;align-items:baseline;gap:9px;padding:11px 13px;border-top:1px solid var(--line);text-align:left}
+.yt-caption strong{color:var(--teal);font:600 .72rem/1.4 'Space Grotesk',sans-serif;letter-spacing:.1em}
+.yt-caption span{color:var(--muted);font-size:.76rem;line-height:1.5}
+.yt-lightbox{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:26px;background:#04080e;cursor:zoom-out}
+.yt-lightbox[hidden]{display:none}
+.yt-lightbox img{display:block;width:auto;height:auto;max-width:min(1280px,94vw);max-height:72vh;border:1px solid #36536a;border-radius:12px;background:#050b13;box-shadow:0 30px 80px #000a}
+.yt-lightbox-caption{margin:0;max-width:80ch;color:#cfdcea;font-size:.85rem;line-height:1.6;text-align:center}
+.yt-lightbox-close{position:absolute;top:16px;right:18px;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #49e0c1aa;border-radius:50%;background:#06101ad9;color:var(--teal);font-size:1.1rem;line-height:1;cursor:pointer}
+.yt-lightbox-close:hover{background:#0b1c2be6;border-color:var(--teal)}
+.yt-lightbox-close:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (max-width:650px){
+  .yt-lightbox{padding:14px;gap:12px}
+  .yt-lightbox img{max-width:100%;max-height:70vh}
+  .yt-lightbox-caption{font-size:.78rem}
+  .yt-caption{padding:9px 10px;gap:7px}
+  .yt-caption span{font-size:.72rem}
+}
