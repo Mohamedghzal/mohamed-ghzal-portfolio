@@ -163,3 +163,34 @@ if (viSection) {
     button.addEventListener('click', closeBrand);
   });
 }
+
+// Motion graphics cards: poster first, muted playback on hover (pointer) or tap
+document.querySelectorAll('.motion-card').forEach(card => {
+  const video = card.querySelector('video');
+  const playButton = card.querySelector('.motion-play');
+  if (!video) return;
+
+  const start = () => {
+    video.muted = true;
+    const playing = video.play();
+    if (playing && typeof playing.catch === 'function') playing.catch(() => {});
+    if (playButton) playButton.hidden = true;
+  };
+
+  const stop = () => {
+    video.pause();
+    if (playButton) playButton.hidden = false;
+  };
+
+  if (playButton) playButton.addEventListener('click', start);
+  video.addEventListener('click', () => (video.paused ? start() : stop()));
+  video.addEventListener('ended', stop);
+
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    card.addEventListener('mouseenter', start);
+    card.addEventListener('mouseleave', () => {
+      stop();
+      video.currentTime = 0;
+    });
+  }
+});
